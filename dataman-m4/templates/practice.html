@@ -4,13 +4,16 @@
 <title>DataMan Practice</title>
 <h1>Practice</h1>
 <p><a href="{{ url_for('home') }}">Back to menu</a></p>
-{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% for message in get_flashed_messages() %}
+<p role="status">{{ message }}</p>
+{% endfor %}
 {% if state.finished %}
   <p>The practice round is complete.</p>
 {% else %}
   <p>{{ state.prompt }}</p>
   <p>Try {{ state.try_number }} of 2</p>
   <form method="post">
+    <input type="hidden" name="try_number" value="{{ state.try_number }}">
     <label for="answer">Your answer</label>
     <input id="answer" name="answer" inputmode="numeric" required>
     <button type="submit">Check</button>

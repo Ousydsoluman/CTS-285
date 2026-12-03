@@ -10,7 +10,7 @@ Question: what happens after the first and second wrong answers, and when is the
 Use Python 3. No packages need to be installed.
 
 ```text
-python app.py
+python menu.py
 ```
 
 The demo asks `7 x 8`. Enter `50`, then `54` to see both incorrect attempts.
@@ -22,7 +22,7 @@ input, or `q` to leave.
 
 | Layer          | File             | Responsibility                                                           |
 | -------------- | ---------------- | ------------------------------------------------------------------------ |
-| Text interface | app.py           | Input, output, readable feedback and available next action               |
+| Text interface | menu.py           | Input, output, readable feedback and available next action               |
 | Business logic | dataman/logic.py | Answer checking, attempt count, retry/reveal rules, ten-problem limit    |
 | Stubbed data   | dataman/store.py | Problems, set membership, sessions, separate attempts, completed results |
 
@@ -86,3 +86,33 @@ files. Also place the downloaded original Studio record at
 `docs/decisions/m4-design-investigation-record.md`.
 Submit the direct GitHub URL to the prototype location, according to Canvas.
 The ZIP is a transfer package, not the required Canvas submission URL.
+
+## Flask 5A (M6: Flask Starter)
+
+From this directory in Codespaces:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m flask --app app run --debug --host=0.0.0.0
+```
+
+Open forwarded port 5000. Use **Practice**, **Report**, and **Memory Bank**
+from the home page. The original terminal demo now runs with `python menu.py`.
+Both interfaces call the original checker. The CLI still uses its original
+in-memory demo. The web demo uses an added JSON adapter and one shared practice
+round. This demo is designed for one server process. The JSON file survives an
+app restart. For a clean round while preserving the current data, stop Flask and
+move `dataman_store.json` outside this folder before restarting.
+
+### Station evidence
+
+1. The initial home route returned a string in Flask. The original menu remained runnable.
+2. The report rendered an empty state and later displayed recorded answers.
+3. A nonnumeric answer left the learner on Try 1. A wrong answer followed by the correct answer recorded two attempts.
+4. The Memory Bank delegated additions to the existing capacity rule. Adding p10 succeeded. Adding p11 returned the limit message and left the ten members in place.
+5. The home template linked all three views. Each view linked back.
+6. Before the fix, replaying the wrong-answer POST recorded two attempts and revealed the answer. After the fix, passing through the redirect and refreshing kept Try 2 with exactly one attempt. The report agreed with the JSON data after a restart.
+
+Run the original library tests with `python -m unittest discover -s tests -v`.

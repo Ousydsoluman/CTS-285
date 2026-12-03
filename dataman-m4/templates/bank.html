@@ -4,7 +4,9 @@
 <title>DataMan Memory Bank</title>
 <h1>Memory Bank</h1>
 <p><a href="{{ url_for('home') }}">Back to menu</a></p>
-{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% for message in get_flashed_messages() %}
+<p role="status">{{ message }}</p>
+{% endfor %}
 <p>Problems in set: {{ members|length }}</p>
 <ul>
 {% for problem in members %}
