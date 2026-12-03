@@ -5,13 +5,26 @@ from copy import deepcopy
 class MemoryStore:
     def __init__(self):
         self.problems = {"p1": {"problem_id": "p1", "prompt": "7 x 8 = ?", "answer": 56}}
-        self.practice_sets = {"demo-set": ["p1"]}
+        for number in range(2, 12):
+            problem_id = f"p{number}"
+            self.problems[problem_id] = {
+                "problem_id": problem_id,
+                "prompt": f"{number} x 3 = ?",
+                "answer": number * 3,
+            }
+        self.practice_sets = {
+            "demo-set": ["p1"],
+            "editable-set": [f"p{number}" for number in range(1, 10)],
+        }
         self.sessions = {}
         self.attempts = []
         self.results = {}
 
     def get_problem(self, problem_id):
         return deepcopy(self.problems[problem_id])
+
+    def list_problems(self):
+        return deepcopy(list(self.problems.values()))
 
     def get_set(self, set_id):
         return list(self.practice_sets[set_id])

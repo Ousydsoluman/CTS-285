@@ -8,6 +8,7 @@
 <body>
   <main>
     <h1>DataMan Answer Checker</h1>
+    <p><a href="{{ url_for('practice_set') }}">Manage the practice set</a></p>
     {% if message %}<p role="status">{{ message }}</p>{% endif %}
     {% if state.finished %}
       <p>Round complete. Attempts recorded: {{ summary.attempts }}.</p>

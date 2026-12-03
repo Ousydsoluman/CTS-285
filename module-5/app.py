@@ -1,7 +1,7 @@
 from secrets import token_bytes
 from threading import Lock
 
-from flask import Flask, render_template, request, session
+from flask import Flask, flash, redirect, render_template, request, session, url_for
 
 from dataman.logic import AnswerChecker
 from dataman.store import MemoryStore
@@ -45,6 +45,30 @@ def create_app():
             "index.html", state=state, message=message,
             summary=summary,
         )
+
+    @app.route("/practice-set", methods=["GET", "POST"])
+    def practice_set():
+        set_id = "editable-set"
+        with lock:
+            if request.method == "POST":
+                problem_id = request.form.get("problem_id", "")
+                try:
+                    checker.add_problem_to_set(set_id, problem_id)
+                except ValueError as error:
+                    flash(str(error))
+                except KeyError:
+                    flash("Choose a problem from the catalog.")
+                else:
+                    flash("Problem added.")
+                return redirect(url_for("practice_set"), code=303)
+
+            member_ids = store.get_set(set_id)
+            members = [store.get_problem(problem_id) for problem_id in member_ids]
+            available = [
+                problem for problem in store.list_problems()
+                if problem["problem_id"] not in member_ids
+            ]
+        return render_template("practice_set.html", members=members, available=available)
 
     return app
 
