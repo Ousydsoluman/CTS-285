@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dataman_store.json
+.dataman_store.*.tmp
