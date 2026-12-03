@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DataMan Memory Bank</title>
+<h1>Memory Bank</h1>
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+<p>Problems in set: {{ members|length }}</p>
+<ul>
+{% for problem in members %}
+  <li>{{ problem.problem_id }} — {{ problem.prompt }}</li>
+{% endfor %}
+</ul>
+<form method="post">
+  <label for="problem_id">Problem ID</label>
+  <input id="problem_id" name="problem_id" required>
+  <button type="submit">Add</button>
+</form>
+<p>Try adding p10, then p11.</p>
+</html>

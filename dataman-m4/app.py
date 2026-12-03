@@ -54,3 +54,23 @@ def practice():
                 else:
                     message = f"The answer is {result['answer']}."
     return render_template("practice.html", state=state, message=message)
+
+
+@app.route("/bank", methods=["GET", "POST"])
+def bank():
+    with store_lock:
+        store = JsonFileStore(app.config["STORE_PATH"])
+        message = None
+        if request.method == "POST":
+            checker = AnswerChecker(store)
+            try:
+                checker.add_problem_to_set("bank", request.form.get("problem_id", "").strip().lower())
+            except ValueError as error:
+                message = str(error)
+            except KeyError:
+                message = "Choose a problem ID from the catalog."
+            else:
+                store.save()
+                message = "Problem added."
+        members = [store.get_problem(problem_id) for problem_id in store.get_set("bank")]
+    return render_template("bank.html", members=members, message=message)
