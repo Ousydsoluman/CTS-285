@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DataMan Practice</title>
+<h1>Practice</h1>
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% if state.finished %}
+  <p>The practice round is complete.</p>
+{% else %}
+  <p>{{ state.prompt }}</p>
+  <p>Try {{ state.try_number }} of 2</p>
+  <form method="post">
+    <label for="answer">Your answer</label>
+    <input id="answer" name="answer" inputmode="numeric" required>
+    <button type="submit">Check</button>
+  </form>
+{% endif %}
+</html>
