@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <title>DataMan Practice</title>
 <h1>Practice</h1>
+<p><a href="{{ url_for('home') }}">Back to menu</a></p>
 {% if message %}<p role="status">{{ message }}</p>{% endif %}
 {% if state.finished %}
   <p>The practice round is complete.</p>

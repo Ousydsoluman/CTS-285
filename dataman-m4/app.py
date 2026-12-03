@@ -13,7 +13,7 @@ store_lock = Lock()
 
 @app.get("/")
 def home():
-    return "DataMan is running in Flask."
+    return render_template("home.html")
 
 
 @app.get("/report")
